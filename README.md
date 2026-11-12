@@ -1,49 +1,25 @@
-# 🙋‍♂️ Ahmed Elgebaly
+# Ahmed Elgebaly
 
-**AI Engineer | Full-Stack Developer | Odoo Developer**
+**AI Engineer · LLM agents, RAG & evaluation · Python / FastAPI · Odoo**
+Computer Engineering graduate (2026), AI Engineering Intern at Flyrank AI. Based in Turkey, open to remote roles.
 
----
+### What I build
+- **Tool-using LLM agents** that answer from live data, not guesses: strict tool-calling, dual RAG on pgvector, multi-LLM orchestration (GPT-4o, Claude, Gemini, Groq Whisper)
+- **LLM evaluation and CI:** golden-dataset regression tests, LLM-as-a-judge scoring, cost and latency diffs on every pull request ([PromptGuard CI](https://github.com/ahmedgalalxxx/Ai-Prompt-Guard))
+- **Production backends:** async FastAPI, multi-tenant PostgreSQL (SQLAlchemy, Alembic), Redis, Docker
+- **Odoo ERP:** custom modules from scratch (hospital management, progress billing), e-commerce
 
-## 🔧 What I Do
+### Featured projects
+| Project | What it does | Stack |
+|---|---|---|
+| [PromptGuard CI](https://github.com/ahmedgalalxxx/Ai-Prompt-Guard) | Regression testing + auto-repair for LLM prompts in CI | Python, GitHub Actions, LLM-as-a-judge |
+| AI Commerce Agent Platform | Bilingual (EN / Egyptian Arabic) WhatsApp & Telegram sales agent with dual RAG and tool-calling over inventory, cart, and checkout | FastAPI, PostgreSQL/pgvector, React, multi-LLM |
+| YouTube Shorts Auto-Publisher | Whisper transcription → LLM metadata → scheduled YouTube uploads | Python, FastAPI, Docker, cron, FFmpeg |
+| [Task Manager API](https://github.com/ahmedgalalxxx/Backend-Crud-API) | FastAPI CRUD API with auth, scoring engine, tests, Docker | FastAPI, SQLAlchemy, pytest |
+| [DQN CartPole](https://github.com/ahmedgalalxxx/DQN-Cartpole) · [Q-learning](https://github.com/ahmedgalalxxx/Gridworld-Qlearning) | RL agents: 500 peak score; 100% success on 10×10 grid | PyTorch |
 
-- Build and deploy applied ML/AI systems — from diagnostic classifiers to reinforcement learning agents
-- Design and ship AI-powered automation — Telegram bots, LLM integrations, scheduled workflows
-- Develop full-stack web applications with Python, JavaScript, and Django
-- Develop and customize Odoo ERP systems — custom modules, QWeb reports, dynamic UI components, and access control
-- Currently training in applied AI engineering at Flyrank AI
+### Stack
+Python · FastAPI · Django · PostgreSQL/pgvector · Redis · Docker · PyTorch · TensorFlow · scikit-learn · Odoo · React · Claude Code
 
----
-
-## 💡 Skills Overview
-
-### AI & Machine Learning
-- Deep Learning (CNN, DQN), Reinforcement Learning
-- Prompt Engineering, LLM API Integration (Gemini)
-- Predictive Modeling
-
-### Automation & Bots
-- Telegram Bot API
-- Scheduled/cron-based workflows, n8n
-- Queue & state management
-
-### Languages & Frameworks
-- Python, Java, JavaScript, SQL
-- HTML, CSS, SCSS, XML
-- Django, PyTorch, TensorFlow/Keras, scikit-learn
-
-### Odoo & ERP
-- Odoo ORM, QWeb Reports, XML Views
-- Custom Module Development, Access Rules & Security Groups
-- Navigation & UI Customization
-
-### Tools & Platforms
-- Git, Docker, PostgreSQL, Linux
-- Oracle Cloud, Jupyter/Colab
-
----
-
-## 📬 Contact
-
-- 📧 Email: ahmed.algebbaly@gmail.com
-- 📱 Phone: +90 537 793 0558
-- 🔗 LinkedIn: [linkedin.com/in/ahmedgalalxxx](https://linkedin.com/in/ahmedgalalxxx)
+### Contact
+[LinkedIn](https://linkedin.com/in/ahmedgalalxxx) · ahmed.algebbaly@gmail.com
