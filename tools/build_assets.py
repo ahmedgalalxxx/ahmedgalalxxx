@@ -230,8 +230,10 @@ def flow(t: dict) -> str:
 
 
 # ---------------------------------------------------------------- stack tiles
-STACK = [("Python", "Py"), ("FastAPI", "FA"), ("Django", "Dj"), ("PostgreSQL", "Pg"), ("pgvector", "Pv"), ("Redis", "Rd"), ("Docker", "Dk"), ("SQLAlchemy", "Sa"),
-         ("PyTorch", "Pt"), ("TensorFlow", "Tf"), ("scikit-learn", "Sk"), ("Odoo", "Od"), ("React", "Re"), ("GitHub Actions", "GA"), ("pytest", "Pe"), ("Claude Code", "Cc")]
+# Icons are Simple Icons (CC0) paths on a 24x24 grid; pgvector is a hand-drawn vector plot. See tools/icons.json.
+ICONS = json.loads((ROOT / "tools" / "icons.json").read_text(encoding="utf-8"))
+STACK = ["Python", "FastAPI", "Django", "PostgreSQL", "pgvector", "Redis", "Docker", "SQLAlchemy",
+         "PyTorch", "TensorFlow", "scikit-learn", "Odoo", "React", "GitHub Actions", "pytest", "Claude Code"]
 
 
 def stack(t: dict) -> str:
@@ -239,15 +241,14 @@ def stack(t: dict) -> str:
     h = 56 + 2 * (th + gap)
     out = [sec_head("c-stack", "stack", "ls ~/stack | wc -l")]
     out.append(fade(f'<text x="{28 + 22 * 19 * 0.6 + 4:.0f}" y="29" font-family="{MONO}" font-size="14" font-weight="700" fill="var(--g4)">{len(STACK)}</text>', 1.4))
-    for i, (name, mono) in enumerate(STACK):
+    for i, name in enumerate(STACK):
         col, row = i % 8, i // 8
         x, y = 4 + col * (tw + gap), 54 + row * (th + gap)
         out.append(pop(
             f'<rect x="{x}" y="{y}" width="{tw}" height="{th}" rx="12" fill="var(--card)" stroke="var(--bd)"/>'
-            f'<rect x="{x + tw / 2 - 20}" y="{y + 14}" width="40" height="40" rx="9" fill="var(--g1)" stroke="var(--g3)"/>'
-            f'<text x="{x + tw / 2}" y="{y + 41}" text-anchor="middle" font-family="{MONO}" font-size="16" font-weight="700" fill="var(--g4)">{mono}</text>'
+            f'<path transform="translate({x + tw / 2 - 18},{y + 14}) scale(1.5)" d="{ICONS[name]}" fill="var(--g4)"/>'
             f'<text x="{x + tw / 2}" y="{y + 78}" text-anchor="middle" font-family="{MONO}" font-size="12.5" font-weight="700" fill="var(--tx)">{escape(name)}</text>', 0.8 + i * 0.12))
-    return svg(w, h, t, "Stack: " + ", ".join(n for n, _ in STACK), "".join(out))
+    return svg(w, h, t, "Stack: " + ", ".join(STACK), "".join(out))
 
 
 # ---------------------------------------------------------------- stats: bars of squares + languages
