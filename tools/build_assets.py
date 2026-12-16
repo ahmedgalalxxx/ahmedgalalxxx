@@ -1,7 +1,7 @@
 """Build the animated, contribution-square SVGs used by README.md.
 
 Run from the repo root:  python tools/build_assets.py
-Inputs : tools/avatar.png (profile photo), tools/calendar.json (GitHub contribution calendar)
+Inputs : tools/calendar.json (GitHub contribution calendar)
 Outputs: assets/<name>-dark.svg and assets/<name>-light.svg
 Refresh the calendar with:
   gh api graphql -f query='{viewer{contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionLevel contributionCount}}}}}}' > tools/calendar.json
@@ -12,7 +12,6 @@ from datetime import date
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets"
@@ -90,29 +89,11 @@ def pixel_text(word: str, x0: float, y0: float, pitch: float, size: float, t0: f
     return "".join(out), total * pitch
 
 
-def avatar_layers(x0: float, y0: float, side: int) -> str:
-    img = Image.open(ROOT / "tools" / "avatar.png").convert("RGB")
-    layers = []
-    for i, res in enumerate((6, 12, 24, 36)):
-        small = img.resize((res, res), Image.BOX)
-        cell = side / res
-        gap = 1 if res == 36 else 0
-        rects = []
-        for py in range(res):
-            for px in range(res):
-                r, g, b = small.getpixel((px, py))
-                rects.append(f'<rect x="{x0 + px * cell:.1f}" y="{y0 + py * cell:.1f}" width="{cell - gap:.1f}" '
-                             f'height="{cell - gap:.1f}" fill="#{r:02x}{g:02x}{b:02x}"/>')
-        layers.append(f'<g class="a" style="--d:{0.3 + i * 0.8:.1f}s">{"".join(rects)}</g>')
-    return "".join(layers)
-
-
 def hero(t: dict) -> str:
     w, h = 1200, 400
     rnd = random.Random(11)
-    avatar = avatar_layers(56, 44, 216)
-    n1, _ = pixel_text("AHMED", 330, 44, 14, 12, 0.6, rnd)
-    n2, _ = pixel_text("ELGEBALY", 330, 160, 14, 12, 1.6, rnd)
+    n1, _ = pixel_text("AHMED", (w - (5 * 6 - 1) * 14 + 2) / 2, 44, 14, 12, 0.6, rnd)
+    n2, _ = pixel_text("ELGEBALY", (w - (8 * 6 - 1) * 14 + 2) / 2, 160, 14, 12, 1.6, rnd)
     strip = []
     for r in range(4):
         for c in range(100):
@@ -121,11 +102,11 @@ def hero(t: dict) -> str:
                 strip.append(lit(x, y, 9, rnd.choice((1, 1, 2, 3, 4)), rnd.uniform(0.5, 4.5), rx=2))
             else:
                 strip.append(empty(x, y, 9))
-    text = (f'<g class="f" style="--d:3.4s"><text x="56" y="302" font-family="{SANS}" font-size="22" fill="var(--tx)" font-weight="600">'
+    text = (f'<g class="f" style="--d:3.4s"><text x="600" y="296" text-anchor="middle" font-family="{SANS}" font-size="22" fill="var(--tx)" font-weight="600">'
             f'AI Engineer · LLM agents, RAG &amp; evaluation</text></g>')
-    sub = (f'<g class="f" style="--d:3.9s"><text x="56" y="326" font-family="{MONO}" font-size="14" fill="var(--mu)">'
+    sub = (f'<g class="f" style="--d:3.9s"><text x="600" y="322" text-anchor="middle" font-family="{MONO}" font-size="14" fill="var(--mu)">'
            f'Python · FastAPI · PostgreSQL · Odoo</text></g>')
-    body = avatar + n1 + n2 + text + sub + "".join(strip)
+    body = n1 + n2 + text + sub + "".join(strip)
     return svg(w, h, t, "Ahmed Elgebaly, AI Engineer", body)
 
 
