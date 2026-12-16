@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="588" height="168" viewBox="0 0 588 168" role="img" aria-label="Walmart Sales Prediction. Weekly sales forecasting with a Random Forest: R2 0.962 and MAPE 5.05%."><style>
+:root{--bg:#ffffff;--e:#ebedf0;--g1:#9be9a8;--g2:#40c463;--g3:#30a14e;--g4:#216e39;--tx:#1f2328;--mu:#59636e;--bd:#d1d9e0}
+.e{fill:var(--e)}
+.s{fill:var(--e);animation:lit 14s infinite;animation-delay:var(--d)}
+.t{fill:var(--e);stroke:var(--bd);animation:tile 14s infinite;animation-delay:var(--d)}
+.f{opacity:0;animation:fade 14s infinite;animation-delay:var(--d)}
+.a{opacity:0;animation:pix 14s infinite;animation-delay:var(--d)}
+@keyframes lit{0%{fill:var(--e)}3%,84%{fill:var(--c)}92%,100%{fill:var(--e)}}
+@keyframes tile{0%{fill:var(--e);stroke:var(--bd)}3%,84%{fill:var(--c);stroke:var(--g3)}92%,100%{fill:var(--e);stroke:var(--bd)}}
+@keyframes fade{0%{opacity:0}4%,84%{opacity:1}92%,100%{opacity:0}}
+@keyframes pix{0%{opacity:0}2%,86%{opacity:1}92%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.s,.t,.f,.a{animation:none}.s{fill:var(--c)}.t{fill:var(--c);stroke:var(--g3)}.f,.a{opacity:1}}
+</style><rect class="t" x="0.5" y="0.5" width="587" height="167" rx="14" style="--c:var(--e);--d:2.15s"/><rect class="s" x="20.0" y="20.0" width="10" height="10" rx="2" style="--c:var(--g4);--d:2.25s"/><rect class="s" x="33.0" y="20.0" width="10" height="10" rx="2" style="--c:var(--g4);--d:2.35s"/><rect class="s" x="46.0" y="20.0" width="10" height="10" rx="2" style="--c:var(--g4);--d:2.45s"/><rect class="s" x="59.0" y="20.0" width="10" height="10" rx="2" style="--c:var(--g3);--d:2.55s"/><rect class="s" x="72.0" y="20.0" width="10" height="10" rx="2" style="--c:var(--g3);--d:2.65s"/><g class="f" style="--d:2.65s"><text x="568" y="29" text-anchor="end" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="11" fill="var(--mu)" letter-spacing="1">GITHUB ↗</text><text x="20" y="66" font-family="'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="var(--tx)">Walmart Sales Prediction</text><text x="20" y="92" font-family="'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="var(--mu)">Weekly sales forecasting with a Random Forest: R2 0.962</text><text x="20" y="113" font-family="'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="var(--mu)">and MAPE 5.05%.</text><text x="20" y="150" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="12.5" fill="var(--g3)">scikit-learn · Random Forest</text></g></svg>

@@ -1,68 +1,30 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" alt="Ahmed Elgebaly, AI Engineer: LLM agents, RAG and evaluation" width="100%">
-</picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" alt="Ahmed Elgebaly, AI Engineer: LLM agents, RAG and evaluation. AI Engineering Intern at Flyrank AI, Computer Engineering 2026, Turkey, open to remote." width="100%"></picture>
 
-<div align="center">
+<p align="center"><a href="https://ahmedgalalxxx.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-portfolio-dark.svg"><img src="assets/link-portfolio-light.svg" alt="Portfolio" width="190"></picture></a> <a href="https://linkedin.com/in/ahmedgalalxxx"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img src="assets/link-linkedin-light.svg" alt="LinkedIn" width="190"></picture></a> <a href="mailto:ahmed.algebbaly@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-email-dark.svg"><img src="assets/link-email-light.svg" alt="Email" width="190"></picture></a></p>
 
-**AI Engineering Intern at Flyrank AI** · Computer Engineering graduate (2026) · Based in Turkey, open to remote roles
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-build-dark.svg"><img src="assets/h-build-light.svg" alt="What I build" width="100%"></picture>
 
-[Portfolio](https://ahmedgalalxxx.github.io) · [LinkedIn](https://linkedin.com/in/ahmedgalalxxx) · [Email](mailto:ahmed.algebbaly@gmail.com)
+<table>
+<tr><td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/build-0-dark.svg"><img src="assets/build-0-light.svg" alt="Tool-using LLM agents. Answer from live data, not guesses: strict tool-calling, dual RAG on pgvector, multi-LLM orchestration (GPT-4o, Claude, Gemini, Groq Whisper)." width="100%"></picture></td><td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/build-1-dark.svg"><img src="assets/build-1-light.svg" alt="LLM evaluation and CI. Golden-dataset regression tests, LLM-as-a-judge scoring, cost and latency diffs on every pull request (PromptGuard CI)." width="100%"></picture></td></tr>
+<tr><td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/build-2-dark.svg"><img src="assets/build-2-light.svg" alt="Production backends. Async FastAPI, multi-tenant PostgreSQL (SQLAlchemy, Alembic), Redis and Docker." width="100%"></picture></td><td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/build-3-dark.svg"><img src="assets/build-3-light.svg" alt="Odoo ERP. Custom modules built from scratch (hospital management, progress billing) and e-commerce." width="100%"></picture></td></tr>
+</table>
 
-</div>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-now-dark.svg"><img src="assets/h-now-light.svg" alt="Currently building" width="100%"></picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/h-build-dark.svg">
-  <img src="assets/h-build-light.svg" alt="What I build" width="100%">
-</picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/flow-dark.svg"><img src="assets/flow-light.svg" alt="An AI commerce agent platform for Egyptian merchants: a bilingual sales agent on WhatsApp and Telegram, backed by payment, shipping and inventory agents. Customers only talk to the sales agent; the money path is deterministic code, never LLM judgement." width="100%"></picture>
 
-- **Tool-using LLM agents** that answer from live data, not guesses: strict tool-calling, dual RAG on pgvector, multi-LLM orchestration (GPT-4o, Claude, Gemini, Groq Whisper)
-- **LLM evaluation and CI:** golden-dataset regression tests, LLM-as-a-judge scoring, cost and latency diffs on every pull request ([PromptGuard CI](https://github.com/ahmedgalalxxx/Ai-Prompt-Guard))
-- **Production backends:** async FastAPI, multi-tenant PostgreSQL (SQLAlchemy, Alembic), Redis, Docker
-- **Odoo ERP:** custom modules from scratch (hospital management, progress billing), e-commerce
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-projects-dark.svg"><img src="assets/h-projects-light.svg" alt="Featured projects" width="100%"></picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/h-now-dark.svg">
-  <img src="assets/h-now-light.svg" alt="Currently building" width="100%">
-</picture>
+<table>
+<tr><td width="50%" valign="top"><a href="https://github.com/ahmedgalalxxx/Ai-Prompt-Guard"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proj-promptguard-dark.svg"><img src="assets/proj-promptguard-light.svg" alt="PromptGuard CI. Regression testing and auto-repair for LLM prompts in CI: golden datasets, LLM-as-a-judge, cost and latency diffs." width="100%"></picture></a></td><td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proj-commerce-dark.svg"><img src="assets/proj-commerce-light.svg" alt="AI Commerce Agent Platform. Bilingual WhatsApp and Telegram sales agent with dual RAG and tool-calling over inventory, cart and checkout." width="100%"></picture></td></tr>
+<tr><td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proj-shorts-dark.svg"><img src="assets/proj-shorts-light.svg" alt="YouTube Shorts Auto-Publisher. Whisper transcription, LLM-written metadata, then scheduled YouTube uploads." width="100%"></picture></td><td width="50%" valign="top"><a href="https://github.com/ahmedgalalxxx/Backend-Crud-API"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proj-taskapi-dark.svg"><img src="assets/proj-taskapi-light.svg" alt="Task Manager API. FastAPI CRUD API with API-key auth, a priority scoring engine, a pytest suite and Docker." width="100%"></picture></a></td></tr>
+<tr><td width="50%" valign="top"><a href="https://github.com/ahmedgalalxxx/DQN-Cartpole"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proj-rl-dark.svg"><img src="assets/proj-rl-light.svg" alt="Reinforcement learning. DQN solves CartPole (500 peak score) and a tabular Q-learning agent reaches 100% success on a 10x10 grid." width="100%"></picture></a></td><td width="50%" valign="top"><a href="https://github.com/ahmedgalalxxx/Walmart-Sales-Prediction"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proj-walmart-dark.svg"><img src="assets/proj-walmart-light.svg" alt="Walmart Sales Prediction. Weekly sales forecasting with a Random Forest: R2 0.962 and MAPE 5.05%." width="100%"></picture></a></td></tr>
+</table>
 
-An **AI commerce agent platform** for Egyptian merchants: a bilingual (English / Egyptian Arabic) sales agent on WhatsApp and Telegram, backed by payment, shipping and inventory agents. The money path is deterministic code, never LLM judgement.
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-stack-dark.svg"><img src="assets/h-stack-light.svg" alt="Stack" width="100%"></picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/flow-dark.svg">
-  <img src="assets/flow-light.svg" alt="Order flow: customer, sales agent, payment agent, then shipping and inventory agents" width="100%">
-</picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" alt="Tech stack: tool-calling, RAG, pgvector, GPT-4o, Claude, Gemini, Whisper, Python, FastAPI, Django, PostgreSQL, Redis, SQLAlchemy, Docker, pytest, GitHub Actions, PyTorch, TensorFlow, scikit-learn, Odoo, React, Claude Code" width="100%"></picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/h-projects-dark.svg">
-  <img src="assets/h-projects-light.svg" alt="Featured projects" width="100%">
-</picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-activity-dark.svg"><img src="assets/h-activity-light.svg" alt="Activity" width="100%"></picture>
 
-| Project | What it does | Stack |
-|---|---|---|
-| [PromptGuard CI](https://github.com/ahmedgalalxxx/Ai-Prompt-Guard) | Regression testing + auto-repair for LLM prompts in CI | Python, GitHub Actions, LLM-as-a-judge |
-| AI Commerce Agent Platform | Bilingual WhatsApp & Telegram sales agent with dual RAG and tool-calling over inventory, cart, and checkout | FastAPI, PostgreSQL/pgvector, React, multi-LLM |
-| YouTube Shorts Auto-Publisher | Whisper transcription → LLM metadata → scheduled YouTube uploads | Python, FastAPI, Docker, cron, FFmpeg |
-| [Task Manager API](https://github.com/ahmedgalalxxx/Backend-Crud-API) | FastAPI CRUD API with auth, scoring engine, tests, Docker | FastAPI, SQLAlchemy, pytest |
-| [DQN CartPole](https://github.com/ahmedgalalxxx/DQN-Cartpole) · [Q-learning](https://github.com/ahmedgalalxxx/Gridworld-Qlearning) | RL agents: 500 peak score; 100% success on 10×10 grid | PyTorch |
-| [Walmart Sales Prediction](https://github.com/ahmedgalalxxx/Walmart-Sales-Prediction) | Weekly sales forecasting with Random Forest: R² 0.962, MAPE 5.05% | scikit-learn |
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/h-stack-dark.svg">
-  <img src="assets/h-stack-light.svg" alt="Stack" width="100%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
-  <img src="assets/stack-light.svg" alt="Tech stack: tool-calling, RAG, pgvector, Python, FastAPI, Django, PostgreSQL, Redis, Docker, PyTorch, Odoo, React" width="100%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/h-activity-dark.svg">
-  <img src="assets/h-activity-light.svg" alt="Activity" width="100%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
-  <img src="assets/activity-light.svg" alt="Contributions in the last year" width="100%">
-</picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img src="assets/activity-light.svg" alt="Contributions in the last year" width="100%"></picture>

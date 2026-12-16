@@ -105,7 +105,7 @@ def hero(t: dict) -> str:
     text = (f'<g class="f" style="--d:3.4s"><text x="600" y="296" text-anchor="middle" font-family="{SANS}" font-size="22" fill="var(--tx)" font-weight="600">'
             f'AI Engineer · LLM agents, RAG &amp; evaluation</text></g>')
     sub = (f'<g class="f" style="--d:3.9s"><text x="600" y="322" text-anchor="middle" font-family="{MONO}" font-size="14" fill="var(--mu)">'
-           f'Python · FastAPI · PostgreSQL · Odoo</text></g>')
+           f'AI Engineering Intern @ Flyrank AI · Computer Engineering 2026 · Turkey, open to remote</text></g>')
     body = n1 + n2 + text + sub + "".join(strip)
     return svg(w, h, t, "Ahmed Elgebaly, AI Engineer", body)
 
@@ -193,6 +193,8 @@ def flow(t: dict) -> str:
     out = [f'<text x="36" y="42" font-family="{MONO}" font-size="14" fill="var(--mu)" letter-spacing="1">HOW AN ORDER FLOWS</text>']
     paths = [("p1", "M215 150 H285"), ("p2", "M475 150 H545"),
              ("p3", "M735 150 C810 150 790 70 855 70"), ("p4", "M735 150 C810 150 790 230 855 230")]
+    for i, line in enumerate(wrap(FLOW_TEXT, 100)):
+        out.append(f'<text x="36" y="{64 + i * 18}" font-family="{SANS}" font-size="14" fill="{t["tx"]}">{escape(line)}</text>')
     for pid, d in paths:
         out.append(f'<path id="{pid}" d="{d}" fill="none" stroke="{t["g3"]}" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="6 6">'
                    f'<animate attributeName="stroke-dashoffset" values="24;0" dur="1.2s" repeatCount="indefinite"/></path>')
@@ -211,6 +213,70 @@ def flow(t: dict) -> str:
     return svg(w, h, t, "Order flow: customer, sales agent, payment agent, then shipping and inventory agents", "".join(out))
 
 
+# ---------------------------------------------------------------- text helpers and cards
+def wrap(text: str, width: int) -> list[str]:
+    lines, cur = [], ""
+    for word in text.split():
+        if cur and len(cur) + 1 + len(word) > width:
+            lines.append(cur)
+            cur = word
+        else:
+            cur = f"{cur} {word}".strip()
+    return lines + [cur]
+
+
+FLOW_TEXT = ("An AI commerce agent platform for Egyptian merchants: a bilingual (English / Egyptian Arabic) sales agent on "
+             "WhatsApp and Telegram, backed by payment, shipping and inventory agents. The money path is deterministic "
+             "code, never LLM judgement.")
+
+BUILD = [
+    ("Tool-using LLM agents", "Answer from live data, not guesses: strict tool-calling, dual RAG on pgvector, multi-LLM orchestration (GPT-4o, Claude, Gemini, Groq Whisper)."),
+    ("LLM evaluation and CI", "Golden-dataset regression tests, LLM-as-a-judge scoring, cost and latency diffs on every pull request (PromptGuard CI)."),
+    ("Production backends", "Async FastAPI, multi-tenant PostgreSQL (SQLAlchemy, Alembic), Redis and Docker."),
+    ("Odoo ERP", "Custom modules built from scratch (hospital management, progress billing) and e-commerce."),
+]
+
+PROJECTS = [  # slug, title, description, stack, repo (None = private)
+    ("promptguard", "PromptGuard CI", "Regression testing and auto-repair for LLM prompts in CI: golden datasets, LLM-as-a-judge, cost and latency diffs.", "Python · GitHub Actions · LLM-as-a-judge", "Ai-Prompt-Guard"),
+    ("commerce", "AI Commerce Agent Platform", "Bilingual WhatsApp and Telegram sales agent with dual RAG and tool-calling over inventory, cart and checkout.", "FastAPI · PostgreSQL/pgvector · React · multi-LLM", None),
+    ("shorts", "YouTube Shorts Auto-Publisher", "Whisper transcription, LLM-written metadata, then scheduled YouTube uploads.", "Python · FastAPI · Docker · cron · FFmpeg", None),
+    ("taskapi", "Task Manager API", "FastAPI CRUD API with API-key auth, a priority scoring engine, a pytest suite and Docker.", "FastAPI · SQLAlchemy · pytest", "Backend-Crud-API"),
+    ("rl", "Reinforcement learning", "DQN solves CartPole (500 peak score) and a tabular Q-learning agent reaches 100% success on a 10x10 grid.", "PyTorch · experience replay · Q-learning", "DQN-Cartpole"),
+    ("walmart", "Walmart Sales Prediction", "Weekly sales forecasting with a Random Forest: R2 0.962 and MAPE 5.05%.", "scikit-learn · Random Forest", "Walmart-Sales-Prediction"),
+]
+
+
+def card(w: int, h: int, title: str, desc: str, meta: str, badge: str, order: int, t: dict) -> str:
+    base = 0.4 + order * 0.35
+    out = [f'<rect class="t" x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14" style="--c:var(--e);--d:{base:.2f}s"/>']
+    for i in range(5):
+        out.append(lit(20 + i * 13, 20, 10, 4 if i < 3 else 3, base + 0.1 + i * 0.1))
+    f = f'class="f" style="--d:{base + 0.5:.2f}s"'
+    out.append(f'<g {f}><text x="{w - 20}" y="29" text-anchor="end" font-family="{MONO}" font-size="11" fill="var(--mu)" letter-spacing="1">{escape(badge)}</text>'
+               f'<text x="20" y="66" font-family="{SANS}" font-size="19" font-weight="700" fill="var(--tx)">{escape(title)}</text>')
+    for i, line in enumerate(wrap(desc, 58)):
+        out.append(f'<text x="20" y="{92 + i * 21}" font-family="{SANS}" font-size="14.5" fill="var(--mu)">{escape(line)}</text>')
+    out.append(f'<text x="20" y="{h - 18}" font-family="{MONO}" font-size="12.5" fill="var(--g3)">{escape(meta)}</text></g>')
+    return svg(w, h, t, f"{title}. {desc}", "".join(out), bg=False)
+
+
+def build_card(i: int):
+    return lambda t: card(588, 152, BUILD[i][0], BUILD[i][1], "", "", i, t)
+
+
+def project_card(i: int):
+    slug, title, desc, stack, repo = PROJECTS[i]
+    return lambda t: card(588, 168, title, desc, stack, "GITHUB \u2197" if repo else "PRIVATE", i, t)
+
+
+def link_button(label: str, order: int, t: dict) -> str:
+    w, h = 190, 44
+    d = 0.3 + order * 0.3
+    body = (f'<rect class="t" x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" style="--c:var(--g1);--d:{d:.2f}s"/>'
+            f'<text x="{w / 2}" y="28" text-anchor="middle" font-family="{MONO}" font-size="14" font-weight="700" fill="var(--tx)" letter-spacing="1">{escape(label)}</text>')
+    return svg(w, h, t, label, body, bg=False)
+
+
 ASSETS = {
     "hero": hero, "activity": activity, "flow": flow, "stack": stack,
     "h-build": lambda t: header("WHAT I BUILD", t),
@@ -218,6 +284,11 @@ ASSETS = {
     "h-projects": lambda t: header("FEATURED PROJECTS", t),
     "h-stack": lambda t: header("STACK", t),
     "h-activity": lambda t: header("ACTIVITY", t),
+    "link-portfolio": lambda t: link_button("PORTFOLIO", 0, t),
+    "link-linkedin": lambda t: link_button("LINKEDIN", 1, t),
+    "link-email": lambda t: link_button("EMAIL", 2, t),
+    **{f"build-{i}": build_card(i) for i in range(len(BUILD))},
+    **{f"proj-{PROJECTS[i][0]}": project_card(i) for i in range(len(PROJECTS))},
 }
 
 if __name__ == "__main__":

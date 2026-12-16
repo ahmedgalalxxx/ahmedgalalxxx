@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="190" height="44" viewBox="0 0 190 44" role="img" aria-label="LINKEDIN"><style>
+:root{--bg:#0d1117;--e:#161b22;--g1:#0e4429;--g2:#006d32;--g3:#26a641;--g4:#39d353;--tx:#e6edf3;--mu:#8b949e;--bd:#30363d}
+.e{fill:var(--e)}
+.s{fill:var(--e);animation:lit 14s infinite;animation-delay:var(--d)}
+.t{fill:var(--e);stroke:var(--bd);animation:tile 14s infinite;animation-delay:var(--d)}
+.f{opacity:0;animation:fade 14s infinite;animation-delay:var(--d)}
+.a{opacity:0;animation:pix 14s infinite;animation-delay:var(--d)}
+@keyframes lit{0%{fill:var(--e)}3%,84%{fill:var(--c)}92%,100%{fill:var(--e)}}
+@keyframes tile{0%{fill:var(--e);stroke:var(--bd)}3%,84%{fill:var(--c);stroke:var(--g3)}92%,100%{fill:var(--e);stroke:var(--bd)}}
+@keyframes fade{0%{opacity:0}4%,84%{opacity:1}92%,100%{opacity:0}}
+@keyframes pix{0%{opacity:0}2%,86%{opacity:1}92%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.s,.t,.f,.a{animation:none}.s{fill:var(--c)}.t{fill:var(--c);stroke:var(--g3)}.f,.a{opacity:1}}
+</style><rect class="t" x="0.5" y="0.5" width="189" height="43" rx="10" style="--c:var(--g1);--d:0.60s"/><text x="95.0" y="28" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="14" font-weight="700" fill="var(--tx)" letter-spacing="1">LINKEDIN</text></svg>
