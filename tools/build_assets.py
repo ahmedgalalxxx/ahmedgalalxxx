@@ -4,7 +4,7 @@ Run from the repo root:
   python tools/fetch_data.py     # refresh real GitHub numbers into tools/data.json
   python tools/build_assets.py   # write assets/<name>-dark.svg and assets/<name>-light.svg
 
-Every section is a card that builds itself, holds for about a minute, clears and builds again.
+Every section is a card that builds itself once (about 7 s) and then stays built. Only the order-flow packets keep moving.
 """
 import hashlib
 import json
@@ -28,9 +28,7 @@ THEMES = {
 }
 MONO = "'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
 SANS = "'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif"
-CYCLE = 60.0  # seconds for one build / hold / clear loop, shared by every file
-HOLD_END = 57.5  # when things start clearing (everything is built in the first ~7 s)
-CLEAR = 1.5  # seconds the clear-out takes
+SMIL_DUR = 10.0  # seconds; typed text and the push log play once inside this window, then freeze
 
 FONT = {  # 5x7 pixel font, only the letters we need
     "A": "01110 10001 10001 11111 10001 10001 10001",
@@ -45,27 +43,22 @@ FONT = {  # 5x7 pixel font, only the letters we need
 }
 
 
-def pc(seconds: float) -> str:
-    return f"{seconds / CYCLE * 100:.3f}%"
-
-
 def css(t: dict) -> str:
-    c = CYCLE
     return f"""<style>
 :root{{--bg:{t['bg']};--e:{t['e']};--g1:{t['g1']};--g2:{t['g2']};--g3:{t['g3']};--g4:{t['g4']};--tx:{t['tx']};--mu:{t['mu']};--bd:{t['bd']};--card:{t['card']}}}
 .e{{fill:var(--e)}}
-.s{{fill:var(--e);animation:lit {c}s infinite;animation-delay:var(--d)}}
-.t{{fill:var(--card);stroke:var(--bd);animation:tile {c}s infinite;animation-delay:var(--d)}}
-.f{{opacity:0;animation:fade {c}s infinite;animation-delay:var(--d)}}
-.p{{opacity:0;fill:var(--c);transform-box:fill-box;transform-origin:center;animation:fly {c}s infinite;animation-delay:var(--d)}}
-.n{{transform:scale(0);transform-box:fill-box;transform-origin:center;animation:pop {c}s infinite;animation-delay:var(--d)}}
-.g{{transform:scaleY(0);transform-box:fill-box;transform-origin:top;animation:grow {c}s infinite;animation-delay:var(--d)}}
-@keyframes lit{{0%{{fill:var(--e)}}{pc(.5)},{pc(HOLD_END)}{{fill:var(--c)}}{pc(HOLD_END + CLEAR)},100%{{fill:var(--e)}}}}
-@keyframes tile{{0%{{stroke:var(--bd)}}{pc(.5)},{pc(HOLD_END)}{{stroke:var(--g3)}}{pc(HOLD_END + CLEAR)},100%{{stroke:var(--bd)}}}}
-@keyframes fade{{0%{{opacity:0}}{pc(.6)},{pc(HOLD_END)}{{opacity:1}}{pc(HOLD_END + CLEAR)},100%{{opacity:0}}}}
-@keyframes fly{{0%{{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}{pc(.9)},{pc(HOLD_END)}{{opacity:1;transform:translate(0,0) scale(1)}}{pc(HOLD_END + CLEAR)},100%{{opacity:0;transform:translate(0,-12px) scale(.5)}}}}
-@keyframes pop{{0%{{transform:scale(0)}}{pc(.3)}{{transform:scale(1.2)}}{pc(.5)},{pc(HOLD_END)}{{transform:scale(1)}}{pc(HOLD_END + CLEAR)},100%{{transform:scale(0)}}}}
-@keyframes grow{{0%{{transform:scaleY(0)}}{pc(1.2)},{pc(HOLD_END)}{{transform:scaleY(1)}}{pc(HOLD_END + CLEAR)},100%{{transform:scaleY(0)}}}}
+.s{{fill:var(--e);animation:lit .5s both;animation-delay:var(--d)}}
+.t{{fill:var(--card);stroke:var(--bd);animation:tile .5s both;animation-delay:var(--d)}}
+.f{{opacity:0;animation:fade .6s both;animation-delay:var(--d)}}
+.p{{opacity:0;fill:var(--c);transform-box:fill-box;transform-origin:center;animation:fly .9s both;animation-delay:var(--d)}}
+.n{{transform:scale(0);transform-box:fill-box;transform-origin:center;animation:pop .5s both;animation-delay:var(--d)}}
+.g{{transform:scaleY(0);transform-box:fill-box;transform-origin:top;animation:grow 1.2s both;animation-delay:var(--d)}}
+@keyframes lit{{from{{fill:var(--e)}}to{{fill:var(--c)}}}}
+@keyframes tile{{from{{stroke:var(--bd)}}to{{stroke:var(--g3)}}}}
+@keyframes fade{{from{{opacity:0}}to{{opacity:1}}}}
+@keyframes fly{{from{{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}to{{opacity:1;transform:translate(0,0) scale(1)}}}}
+@keyframes pop{{0%{{transform:scale(0)}}60%{{transform:scale(1.2)}}100%{{transform:scale(1)}}}}
+@keyframes grow{{from{{transform:scaleY(0)}}to{{transform:scaleY(1)}}}}
 @media (prefers-reduced-motion:reduce){{.s,.t,.f,.p,.n,.g{{animation:none}}.s{{fill:var(--c)}}.t{{stroke:var(--g3)}}.f,.p{{opacity:1;transform:none}}.n,.g{{transform:none}}}}
 </style>"""
 
@@ -105,24 +98,26 @@ def wrap(text: str, width: int) -> list[str]:
 
 
 def typed(uid: str, text: str, x: float, y: float, fs: float, start: float, fill: str, family: str = MONO) -> str:
-    """Typewriter text: a clip rect whose width steps one character at a time (SMIL, loops with CYCLE)."""
+    """Typewriter text: a clip rect whose width steps one character at a time (SMIL, plays once, then freezes)."""
     n, cw = len(text), fs * 0.6
+    if not n:
+        return ""
     td = min(n * 0.045, 1.6)
     pts = [(0.0, 0.0)]
     if start > 0:
-        pts.append((start / CYCLE, 0.0))
-    pts += [((start + td * k / n) / CYCLE, k * cw) for k in range(1, n + 1)]
-    pts += [(HOLD_END / CYCLE, n * cw), ((HOLD_END + CLEAR) / CYCLE, 0.0), (1.0, 0.0)]
+        pts.append((start / SMIL_DUR, 0.0))
+    pts += [((start + td * k / n) / SMIL_DUR, k * cw) for k in range(1, n + 1)]
+    pts.append((1.0, n * cw))
     clean = [pts[0]]
     for tm, wd in pts[1:]:
         if tm > clean[-1][0]:
-            clean.append((min(tm, 1.0), wd))
+            clean.append((tm, wd))
     kt = ";".join(f"{a:.4f}" for a, _ in clean)
     vals = ";".join(f"{b:.1f}" for _, b in clean)
     return (f'<clipPath id="{uid}"><rect x="{x}" y="{y - fs}" height="{fs * 1.5:.1f}" width="0">'
-            f'<animate attributeName="width" calcMode="discrete" keyTimes="{kt}" values="{vals}" dur="{CYCLE}s" repeatCount="indefinite"/></rect></clipPath>'
+            f'<animate attributeName="width" calcMode="discrete" keyTimes="{kt}" values="{vals}" dur="{SMIL_DUR}s" fill="freeze"/></rect></clipPath>'
             f'<text x="{x}" y="{y}" font-family="{family}" font-size="{fs}" fill="{fill}" textLength="{n * cw:.1f}" '
-            f'lengthAdjust="spacing" clip-path="url(#{uid})">{escape(text)}</text>') if n else ""
+            f'lengthAdjust="spacing" clip-path="url(#{uid})">{escape(text)}</text>')
 
 
 def sec_head(uid: str, name: str, cmd: str, y: float = 30, delay: float = 0.2) -> str:
@@ -387,12 +382,14 @@ def push(t: dict) -> str:
         out.append(lit(4 + i * 19.2, 58, 15, 4 if i < n * 0.8 else 3, 1.6 + i * 0.06))
     steps = [0, 25, 50, 75, 100]
     for k, pct in enumerate(steps):
-        a = (1.4 + 4.0 * k / len(steps)) / CYCLE
-        b = (1.4 + 4.0 * (k + 1) / len(steps)) / CYCLE if k < len(steps) - 1 else HOLD_END / CYCLE
+        a = (1.4 + 4.0 * k / len(steps)) / SMIL_DUR
+        last = k == len(steps) - 1
+        b = (1.4 + 4.0 * (k + 1) / len(steps)) / SMIL_DUR
         done = ", done." if pct == 100 else ""
         label = f"Writing objects: {pct}% ({round(total * pct / 100)}/{total}){done}"
+        times, vals = (f"0;{a:.4f};1", "0;1;1") if last else (f"0;{a:.4f};{b:.4f};1", "0;1;0;0")
         out.append(f'<text x="4" y="104" font-family="{MONO}" font-size="13" fill="var(--mu)" opacity="0">{label}'
-                   f'<animate attributeName="opacity" calcMode="discrete" keyTimes="0;{a:.4f};{b:.4f};1" values="0;1;0;0" dur="{CYCLE}s" repeatCount="indefinite"/></text>')
+                   f'<animate attributeName="opacity" calcMode="discrete" keyTimes="{times}" values="{vals}" dur="{SMIL_DUR}s" fill="freeze"/></text>')
     out.append(fade(f'<text x="{w - 6}" y="104" text-anchor="end" font-family="{MONO}" font-size="13" font-weight="700" fill="var(--g4)">everything up-to-date</text>', 6.2))
     return svg(w, h, t, f"git push origin main: writing objects 100% ({total}/{total}), everything up-to-date", "".join(out))
 

@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="588" height="158" viewBox="0 0 588 158" role="img" aria-label="Backend-Crud-API. FastAPI CRUD API with API-key auth, a priority scoring engine, a pytest suite and Docker."><style>
 :root{--bg:#0b0d0c;--e:#161b18;--g1:#0e4429;--g2:#006d32;--g3:#26a641;--g4:#39d353;--tx:#f0f6f2;--mu:#8b9a90;--bd:#243029;--card:#0f1311}
 .e{fill:var(--e)}
-.s{fill:var(--e);animation:lit 60.0s infinite;animation-delay:var(--d)}
-.t{fill:var(--card);stroke:var(--bd);animation:tile 60.0s infinite;animation-delay:var(--d)}
-.f{opacity:0;animation:fade 60.0s infinite;animation-delay:var(--d)}
-.p{opacity:0;fill:var(--c);transform-box:fill-box;transform-origin:center;animation:fly 60.0s infinite;animation-delay:var(--d)}
-.n{transform:scale(0);transform-box:fill-box;transform-origin:center;animation:pop 60.0s infinite;animation-delay:var(--d)}
-.g{transform:scaleY(0);transform-box:fill-box;transform-origin:top;animation:grow 60.0s infinite;animation-delay:var(--d)}
-@keyframes lit{0%{fill:var(--e)}0.833%,95.833%{fill:var(--c)}98.333%,100%{fill:var(--e)}}
-@keyframes tile{0%{stroke:var(--bd)}0.833%,95.833%{stroke:var(--g3)}98.333%,100%{stroke:var(--bd)}}
-@keyframes fade{0%{opacity:0}1.000%,95.833%{opacity:1}98.333%,100%{opacity:0}}
-@keyframes fly{0%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}1.500%,95.833%{opacity:1;transform:translate(0,0) scale(1)}98.333%,100%{opacity:0;transform:translate(0,-12px) scale(.5)}}
-@keyframes pop{0%{transform:scale(0)}0.500%{transform:scale(1.2)}0.833%,95.833%{transform:scale(1)}98.333%,100%{transform:scale(0)}}
-@keyframes grow{0%{transform:scaleY(0)}2.000%,95.833%{transform:scaleY(1)}98.333%,100%{transform:scaleY(0)}}
+.s{fill:var(--e);animation:lit .5s both;animation-delay:var(--d)}
+.t{fill:var(--card);stroke:var(--bd);animation:tile .5s both;animation-delay:var(--d)}
+.f{opacity:0;animation:fade .6s both;animation-delay:var(--d)}
+.p{opacity:0;fill:var(--c);transform-box:fill-box;transform-origin:center;animation:fly .9s both;animation-delay:var(--d)}
+.n{transform:scale(0);transform-box:fill-box;transform-origin:center;animation:pop .5s both;animation-delay:var(--d)}
+.g{transform:scaleY(0);transform-box:fill-box;transform-origin:top;animation:grow 1.2s both;animation-delay:var(--d)}
+@keyframes lit{from{fill:var(--e)}to{fill:var(--c)}}
+@keyframes tile{from{stroke:var(--bd)}to{stroke:var(--g3)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes fly{from{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}to{opacity:1;transform:translate(0,0) scale(1)}}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @media (prefers-reduced-motion:reduce){.s,.t,.f,.p,.n,.g{animation:none}.s{fill:var(--c)}.t{stroke:var(--g3)}.f,.p{opacity:1;transform:none}.n,.g{transform:none}}
 </style><rect class="t" x="0.5" y="0.5" width="587" height="157" rx="12" style="--d:1.45s"/><g class="f" style="--d:1.75s"><text x="20" y="34" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="16" font-weight="700" fill="var(--g4)">Backend-Crud-API</text></g><g class="f" style="--d:1.85s"><rect x="508" y="17" width="60" height="22" rx="11" fill="none" stroke="var(--bd)"/><text x="538.0" y="32" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="11" fill="var(--mu)">Public</text></g><g class="f" style="--d:1.95s"><text x="20" y="64" font-family="'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="var(--mu)">FastAPI CRUD API with API-key auth, a priority scoring engine,</text></g><g class="f" style="--d:2.05s"><text x="20" y="85" font-family="'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="var(--mu)">a pytest suite and Docker.</text></g><g class="f" style="--d:2.25s"><circle cx="24" cy="136" r="4" fill="var(--g3)"/><text x="34" y="141" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="12.5" fill="var(--tx)">FastAPI</text></g><g class="f" style="--d:2.25s"><circle cx="105.19999999999999" cy="136" r="4" fill="var(--g3)"/><text x="115.19999999999999" y="141" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="12.5" fill="var(--tx)">SQLAlchemy</text></g><g class="f" style="--d:2.25s"><circle cx="209.2" cy="136" r="4" fill="var(--g3)"/><text x="219.2" y="141" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="12.5" fill="var(--tx)">pytest</text></g></svg>
