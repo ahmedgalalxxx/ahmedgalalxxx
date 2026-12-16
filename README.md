@@ -12,7 +12,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/streak-dark.svg"><img src="assets/streak-light.svg" alt="Contribution calendar for the last year with current and longest streak" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-projects-dark.svg"><img src="assets/h-projects-light.svg" alt="projects: gh repo list --pinned" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-projects-dark.svg"><img src="assets/h-projects-light.svg" alt="projects" width="100%"></picture>
 
 <div align="center">
 <a href="https://github.com/ahmedgalalxxx/Ai-Prompt-Guard"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proj-promptguard-dark.svg"><img src="assets/proj-promptguard-light.svg" alt="Ai-Prompt-Guard. Regression testing and auto-repair for LLM prompts in CI: golden datasets, LLM-as-a-judge, cost and latency diffs." width="49%"></picture></a> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/proj-commerce-dark.svg"><img src="assets/proj-commerce-light.svg" alt="ai-commerce. Bilingual WhatsApp and Telegram sales agent with dual RAG and tool-calling over inventory, cart and checkout." width="49%"></picture><br>
@@ -20,4 +20,4 @@
 <a href="https://github.com/ahmedgalalxxx/DQN-Cartpole"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proj-rl-dark.svg"><img src="assets/proj-rl-light.svg" alt="DQN-Cartpole. A Deep Q-Network with experience replay solves CartPole (500 peak score). A tabular Q-learning agent hits 100% on a 10x10 grid." width="49%"></picture></a> <a href="https://github.com/ahmedgalalxxx/Walmart-Sales-Prediction"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proj-walmart-dark.svg"><img src="assets/proj-walmart-light.svg" alt="Walmart-Sales-Prediction. Weekly sales forecasting with a Random Forest: R2 0.962 and MAPE 5.05%." width="49%"></picture></a><br>
 </div>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/push-dark.svg"><img src="assets/push-light.svg" alt="git push origin main: everything up-to-date" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/push-dark.svg"><img src="assets/push-light.svg" alt="push: everything up-to-date" width="100%"></picture>

@@ -28,7 +28,7 @@ THEMES = {
 }
 MONO = "'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
 SANS = "'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif"
-SMIL_DUR = 10.0  # seconds; typed text and the push log play once inside this window, then freeze
+SMIL_DUR = 10.0  # seconds; the push log plays once inside this window, then freeze
 
 FONT = {  # 5x7 pixel font, only the letters we need
     "A": "01110 10001 10001 11111 10001 10001 10001",
@@ -97,36 +97,10 @@ def wrap(text: str, width: int) -> list[str]:
     return lines + [cur]
 
 
-def typed(uid: str, text: str, x: float, y: float, fs: float, start: float, fill: str, family: str = MONO) -> str:
-    """Typewriter text: a clip rect whose width steps one character at a time (SMIL, plays once, then freezes)."""
-    n, cw = len(text), fs * 0.6
-    if not n:
-        return ""
-    td = min(n * 0.045, 1.6)
-    pts = [(0.0, 0.0)]
-    if start > 0:
-        pts.append((start / SMIL_DUR, 0.0))
-    pts += [((start + td * k / n) / SMIL_DUR, k * cw) for k in range(1, n + 1)]
-    pts.append((1.0, n * cw))
-    clean = [pts[0]]
-    for tm, wd in pts[1:]:
-        if tm > clean[-1][0]:
-            clean.append((tm, wd))
-    kt = ";".join(f"{a:.4f}" for a, _ in clean)
-    vals = ";".join(f"{b:.1f}" for _, b in clean)
-    return (f'<clipPath id="{uid}"><rect x="{x}" y="{y - fs}" height="{fs * 1.5:.1f}" width="0">'
-            f'<animate attributeName="width" calcMode="discrete" keyTimes="{kt}" values="{vals}" dur="{SMIL_DUR}s" fill="freeze"/></rect></clipPath>'
-            f'<text x="{x}" y="{y}" font-family="{family}" font-size="{fs}" fill="{fill}" textLength="{n * cw:.1f}" '
-            f'lengthAdjust="spacing" clip-path="url(#{uid})">{escape(text)}</text>')
-
-
-def sec_head(uid: str, name: str, cmd: str, y: float = 30, delay: float = 0.2) -> str:
-    """Green bullet, bold section name, typed shell command: the reel's section header."""
-    out = [lit(4, y - 13, 13, 4, delay, rx=2),
-           fade(f'<text x="28" y="{y}" font-family="{MONO}" font-size="19" font-weight="700" fill="var(--tx)">{escape(name)}</text>', delay)]
-    x = 28 + (len(name) + 2) * 19 * 0.6
-    out.append(typed(uid, cmd, x, y - 1, 14, delay + 0.4, "var(--mu)"))
-    return "".join(out)
+def sec_head(name: str, y: float = 30, delay: float = 0.2) -> str:
+    """Green bullet and bold section name: the reel's section header."""
+    return (lit(4, y - 13, 13, 4, delay, rx=2)
+            + fade(f'<text x="28" y="{y}" font-family="{MONO}" font-size="19" font-weight="700" fill="var(--tx)">{escape(name)}</text>', delay))
 
 
 # ---------------------------------------------------------------- hero
@@ -179,7 +153,7 @@ LOG = [  # message, right-hand tag
 def about(t: dict) -> str:
     w, top, step = 1200, 78, 46
     h = top + len(LOG) * step - 20
-    out = [sec_head("c-about", "about", "git log --graph")]
+    out = [sec_head("about")]
     out.append(f'<rect class="g" x="35.2" y="{top}" width="1.6" height="{(len(LOG) - 1) * step}" fill="var(--g3)" style="--d:0.6s"/>')
     for i, (msg, tag) in enumerate(LOG):
         y, d = top + i * step, 0.7 + i * 0.35
@@ -206,7 +180,7 @@ def flow(t: dict) -> str:
              ("Payment agent", "verified by code, not LLM", 640, 166, "g4"), ("Shipping agent", "label + tracking", 950, 90, "g3"),
              ("Inventory agent", "stock reserved", 950, 246, "g3")]
     bw, bh = 190, 74
-    out = [sec_head("c-now", "now", "docker compose up commerce-agent")]
+    out = [sec_head("now")]
     for i, line in enumerate(wrap(text, 100)):
         out.append(f'<text x="6" y="{66 + i * 18}" font-family="{SANS}" font-size="14" fill="{t["tx"]}">{escape(line)}</text>')
     paths = [("p1", "M215 166 H285"), ("p2", "M475 166 H545"),
@@ -239,8 +213,7 @@ STACK = ["Python", "FastAPI", "Django", "PostgreSQL", "pgvector", "Redis", "Dock
 def stack(t: dict) -> str:
     w, tw, th, gap = 1200, 140, 92, 11
     h = 56 + 2 * (th + gap)
-    out = [sec_head("c-stack", "stack", "ls ~/stack | wc -l")]
-    out.append(fade(f'<text x="{28 + 22 * 19 * 0.6 + 4:.0f}" y="29" font-family="{MONO}" font-size="14" font-weight="700" fill="var(--g4)">{len(STACK)}</text>', 1.4))
+    out = [sec_head("stack")]
     for i, name in enumerate(STACK):
         col, row = i % 8, i // 8
         x, y = 4 + col * (tw + gap), 54 + row * (th + gap)
@@ -256,7 +229,7 @@ def stats(t: dict) -> str:
     w, h = 1200, 330
     cols = [("commits", DATA["commits"]), ("PRs", DATA["prs"]), ("issues", DATA["issues"]), ("stars", DATA["stars"]), ("repos", DATA["repos"])]
     mx = max(v for _, v in cols)
-    out = [sec_head("c-stats", "stats", "gh api user --jq '.contributions'")]
+    out = [sec_head("stats")]
     size, pitch, base = 14, 18, 270
     for i, (label, value) in enumerate(cols):
         x = 40 + i * 92
@@ -299,7 +272,7 @@ def streak(t: dict) -> str:
     cal = DATA["calendar"]
     levels = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
     pitch, size, x0, y0, w, h = 16, 13, 60, 84, 1200, 214
-    out = [sec_head("c-streak", "streak", "git shortlog --since='1 year ago'")]
+    out = [sec_head("streak")]
     days, last_month = [], -1
     for ci, week in enumerate(cal["weeks"]):
         for day in week["contributionDays"]:
@@ -360,7 +333,7 @@ def project_card(i: int):
 
 
 def projects_head(t: dict) -> str:
-    return svg(1200, 44, t, "projects: gh repo list --pinned", sec_head("c-proj", "projects", "gh repo list --pinned"))
+    return svg(1200, 44, t, "projects", sec_head("projects"))
 
 
 # ---------------------------------------------------------------- links and the git push footer
@@ -376,7 +349,7 @@ def link_button(label: str, order: int, t: dict) -> str:
 def push(t: dict) -> str:
     w, h = 1200, 118
     total = DATA["calendar"]["totalContributions"]
-    out = [sec_head("c-push", "git", "push origin main")]
+    out = [sec_head("push")]
     n = 60
     for i in range(n):
         out.append(lit(4 + i * 19.2, 58, 15, 4 if i < n * 0.8 else 3, 1.6 + i * 0.06))
