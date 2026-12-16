@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="334" viewBox="0 0 1200 334" role="img" aria-label="git log: (HEAD -&gt; main) shipping an AI commerce agent platform: WhatsApp and Telegram sales for Egyptian merchants; built PromptGuard CI: regression tests and auto-repair for LLM prompts, in GitHub Actions; joined Flyrank AI as an AI Engineering Intern: tool-using agents, dual RAG on pgvector; wrote Odoo modules from scratch: hospital management and progress billing; trained a DQN agent to a 500 peak score on CartPole; init: Computer Engineering, class of 2026, based in Turkey"><style>
-:root{--bg:#ffffff;--e:#f3e9ea;--g1:#ffc9c9;--g2:#ff8585;--g3:#e03131;--g4:#b01e1e;--tx:#1a1a1a;--mu:#666666;--bd:#e5d6d7;--card:#fbf6f6}
+:root{--bg:#ffffff;--e:#ebedf0;--g1:#9be9a8;--g2:#40c463;--g3:#30a14e;--g4:#216e39;--tx:#1a1f1c;--mu:#59636e;--bd:#d1d9e0;--card:#f6f8fa}
 .e{fill:var(--e)}
 .s{fill:var(--e);animation:lit 14.0s infinite;animation-delay:var(--d)}
 .t{fill:var(--card);stroke:var(--bd);animation:tile 14.0s infinite;animation-delay:var(--d)}

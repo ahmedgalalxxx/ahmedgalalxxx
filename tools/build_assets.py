@@ -21,10 +21,10 @@ DATA = json.loads((ROOT / "tools" / "data.json").read_text(encoding="utf-8"))
 
 # g1..g4 are the accent ramp (dim to bright), e is an empty square, bg is the page.
 THEMES = {
-    "dark": dict(bg="#0b0b0c", e="#1c1618", g1="#4a0f12", g2="#8c1519", g3="#d02027", g4="#ff3b3b",
-                 tx="#f4f4f5", mu="#9a9a9f", bd="#2a2224", card="#111113"),
-    "light": dict(bg="#ffffff", e="#f3e9ea", g1="#ffc9c9", g2="#ff8585", g3="#e03131", g4="#b01e1e",
-                  tx="#1a1a1a", mu="#666666", bd="#e5d6d7", card="#fbf6f6"),
+    "dark": dict(bg="#0b0d0c", e="#161b18", g1="#0e4429", g2="#006d32", g3="#26a641", g4="#39d353",
+                 tx="#f0f6f2", mu="#8b9a90", bd="#243029", card="#0f1311"),
+    "light": dict(bg="#ffffff", e="#ebedf0", g1="#9be9a8", g2="#40c463", g3="#30a14e", g4="#216e39",
+                  tx="#1a1f1c", mu="#59636e", bd="#d1d9e0", card="#f6f8fa"),
 }
 MONO = "'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
 SANS = "'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif"
@@ -121,7 +121,7 @@ def typed(uid: str, text: str, x: float, y: float, fs: float, start: float, fill
 
 
 def sec_head(uid: str, name: str, cmd: str, y: float = 30, delay: float = 0.2) -> str:
-    """Red bullet, bold section name, typed shell command: the reel's section header."""
+    """Green bullet, bold section name, typed shell command: the reel's section header."""
     out = [lit(4, y - 13, 13, 4, delay, rx=2),
            fade(f'<text x="28" y="{y}" font-family="{MONO}" font-size="19" font-weight="700" fill="var(--tx)">{escape(name)}</text>', delay)]
     x = 28 + (len(name) + 2) * 19 * 0.6
