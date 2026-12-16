@@ -1,6 +1,9 @@
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" alt="Ahmed Elgebaly, AI Engineer: LLM agents, RAG and evaluation" width="100%">
+</picture>
 
-<img src="assets/header.svg" alt="Ahmed Elgebaly, AI Engineer: LLM agents, RAG and evaluation" width="100%"/>
+<div align="center">
 
 **AI Engineering Intern at Flyrank AI** · Computer Engineering graduate (2026) · Based in Turkey, open to remote roles
 
@@ -8,22 +11,32 @@
 
 </div>
 
-## What I build
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/h-build-dark.svg">
+  <img src="assets/h-build-light.svg" alt="What I build" width="100%">
+</picture>
 
 - **Tool-using LLM agents** that answer from live data, not guesses: strict tool-calling, dual RAG on pgvector, multi-LLM orchestration (GPT-4o, Claude, Gemini, Groq Whisper)
 - **LLM evaluation and CI:** golden-dataset regression tests, LLM-as-a-judge scoring, cost and latency diffs on every pull request ([PromptGuard CI](https://github.com/ahmedgalalxxx/Ai-Prompt-Guard))
 - **Production backends:** async FastAPI, multi-tenant PostgreSQL (SQLAlchemy, Alembic), Redis, Docker
 - **Odoo ERP:** custom modules from scratch (hospital management, progress billing), e-commerce
 
-## Currently building
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/h-now-dark.svg">
+  <img src="assets/h-now-light.svg" alt="Currently building" width="100%">
+</picture>
 
 An **AI commerce agent platform** for Egyptian merchants: a bilingual (English / Egyptian Arabic) sales agent on WhatsApp and Telegram, backed by payment, shipping and inventory agents. The money path is deterministic code, never LLM judgement.
 
-<div align="center">
-<img src="assets/flow.svg" alt="Order flow: customer, sales agent, payment agent, then shipping and inventory agents" width="100%"/>
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/flow-dark.svg">
+  <img src="assets/flow-light.svg" alt="Order flow: customer, sales agent, payment agent, then shipping and inventory agents" width="100%">
+</picture>
 
-## Featured projects
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/h-projects-dark.svg">
+  <img src="assets/h-projects-light.svg" alt="Featured projects" width="100%">
+</picture>
 
 | Project | What it does | Stack |
 |---|---|---|
@@ -34,12 +47,22 @@ An **AI commerce agent platform** for Egyptian merchants: a bilingual (English /
 | [DQN CartPole](https://github.com/ahmedgalalxxx/DQN-Cartpole) · [Q-learning](https://github.com/ahmedgalalxxx/Gridworld-Qlearning) | RL agents: 500 peak score; 100% success on 10×10 grid | PyTorch |
 | [Walmart Sales Prediction](https://github.com/ahmedgalalxxx/Walmart-Sales-Prediction) | Weekly sales forecasting with Random Forest: R² 0.962, MAPE 5.05% | scikit-learn |
 
-## Stack
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/h-stack-dark.svg">
+  <img src="assets/h-stack-light.svg" alt="Stack" width="100%">
+</picture>
 
-<div align="center">
-<img src="assets/stack.svg" alt="Python, FastAPI, Django, PostgreSQL, pgvector, Redis, Docker, LLM agents, RAG, PyTorch, Odoo, React" width="100%"/>
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
+  <img src="assets/stack-light.svg" alt="Tech stack: tool-calling, RAG, pgvector, Python, FastAPI, Django, PostgreSQL, Redis, Docker, PyTorch, Odoo, React" width="100%">
+</picture>
 
-<div align="center">
-<img src="assets/footer.svg" alt="" width="100%"/>
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/h-activity-dark.svg">
+  <img src="assets/h-activity-light.svg" alt="Activity" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
+  <img src="assets/activity-light.svg" alt="Contributions in the last year" width="100%">
+</picture>
